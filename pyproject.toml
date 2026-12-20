@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chemfet-sgnn"
+version = "1.0.0"
+description = "Agent-ready ML workflow for FET chemical-sensor design: curated sensing records, spiking graph neural networks, probe screening"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas>=2", "scikit-learn>=1.6", "threadpoolctl", "torch>=2.1",
+]
+
+[project.optional-dependencies]
+baselines = ["xgboost", "catboost"]
+explain = ["shap"]
+all = ["chemfet-sgnn[baselines,explain]"]
+
+[project.scripts]
+chemfet-sgnn = "chemfet_sgnn.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chemfet_sgnn"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "chemfet_sgnn/data"
